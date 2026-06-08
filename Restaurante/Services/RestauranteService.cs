@@ -5,9 +5,14 @@ namespace Restaurante.Services
 {
     public class RestauranteService
     {
-        private readonly string ruta = "Datos/productos.json";
+        private readonly string ruta = "productos.json";
 
-        public List<Producto> Productos { get; set; } = new();
+        public List<Producto2> Productos { get; set; } = [];
+
+        public RestauranteService()
+        {
+            Cargar();
+        }
 
         public void Guardar()
         {
@@ -25,14 +30,15 @@ namespace Restaurante.Services
         {
             if (!File.Exists(ruta))
             {
-                Productos = new();
+                Productos = [];
                 return;
             }
 
             string json = File.ReadAllText(ruta);
 
-            Productos = JsonSerializer.Deserialize<List<Producto>>(json)
-                        ?? new();
+            Productos =
+                JsonSerializer.Deserialize<List<Producto2>>(json)
+                ?? [];
         }
     }
 }
