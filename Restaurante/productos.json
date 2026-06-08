@@ -1,0 +1,26 @@
+[
+  {
+    "Codigo": "202307006",
+    "Nombre": "Coca-Cola",
+    "PrecioBase": 100,
+    "TipoProducto": "Bebida",
+    "Vol": 10,
+    "TipoBebida": "Refresco",
+    "TipoCarne": "Res",
+    "Guarnicion": "Papas",
+    "Azucar": false,
+    "Porcion": "Individual"
+  },
+  {
+    "Codigo": "20220789",
+    "Nombre": "Filete en Champi\u00F1ones",
+    "PrecioBase": 250,
+    "TipoProducto": "PlatoFuerte",
+    "Vol": 0,
+    "TipoBebida": "Refresco",
+    "TipoCarne": "Res",
+    "Guarnicion": "Arroz",
+    "Azucar": false,
+    "Porcion": "Individual"
+  }
+]
