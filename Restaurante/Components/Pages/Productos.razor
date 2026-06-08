@@ -1,0 +1,223 @@
+﻿@page "/productos"
+
+@using Restaurante.Models
+@inject Restaurante.Services.RestauranteService Servicio
+
+<h3>Gestión de Productos</h3>
+
+<hr />
+
+<div class="mb-3">
+    <label>Tipo Producto</label>
+
+    <select class="form-control" @bind="tipoSeleccionado">
+        <option>Bebida</option>
+        <option>PlatoFuerte</option>
+        <option>Postre</option>
+    </select>
+</div>
+
+<div class="mb-3">
+    <label>Código</label>
+    <input class="form-control" @bind="codigo" />
+</div>
+
+<div class="mb-3">
+    <label>Nombre</label>
+    <input class="form-control" @bind="nombre" />
+</div>
+
+<div class="mb-3">
+    <label>Precio</label>
+    <input type="number" class="form-control" @bind="precio" />
+</div>
+
+@if (tipoSeleccionado == "Bebida")
+{
+    <div class="mb-3">
+        <label>Volumen</label>
+        <input type="number" class="form-control" @bind="volumen" />
+    </div>
+
+    <div class="mb-3">
+        <label>Tipo</label>
+        <select class="form-control" @bind="tipoBebida">
+            <option>Refresco</option>
+            <option>Cerveza</option>
+            <option>Agua</option>
+        </select>
+    </div>
+}
+
+@if (tipoSeleccionado == "PlatoFuerte")
+{
+    <div class="mb-3">
+        <label>Tipo Carne</label>
+        <select class="form-control" @bind="tipoCarne">
+            <option>Res</option>
+            <option>Pollo</option>
+            <option>Pescado</option>
+            <option>Vegetariano</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Acompañamiento</label>
+        <select class="form-control" @bind="acompanamiento">
+            <option>Papas</option>
+            <option>Arroz</option>
+            <option>Ensalada</option>
+        </select>
+    </div>
+}
+
+@if (tipoSeleccionado == "Postre")
+{
+    <div class="mb-3">
+        <label>Contiene Azúcar</label>
+        <input type="checkbox" @bind="contieneAzucar" />
+    </div>
+
+    <div class="mb-3">
+        <label>Porción</label>
+        <select class="form-control" @bind="porcion">
+            <option>Individual</option>
+            <option>Compartir</option>
+        </select>
+    </div>
+}
+
+<button class="btn btn-primary" @onclick="AgregarProducto">
+    Guardar
+</button>
+
+<hr />
+
+<h4>Total Productos: @productos.Count</h4>
+
+<input class="form-control"
+       placeholder="Buscar..."
+       @bind="textoBusqueda" />
+
+<br />
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Código</th>
+            <th>Nombre</th>
+            <th>Precio</th>
+            <th>Tipo</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var p in ProductosFiltrados())
+        {
+            <tr>
+                <td>@p.Codigo</td>
+                <td>@p.Nombre</td>
+                <td>Q @p.PrecioBase</td>
+                <td>@p.GetType().Name</td>
+            </tr>
+        }
+
+    </tbody>
+</table>
+
+@code {
+
+    private List<Producto> productos = new();
+
+    string tipoSeleccionado = "Bebida";
+
+    string codigo = "";
+    string nombre = "";
+
+    decimal precio;
+
+    int volumen;
+    string tipoBebida = "Refresco";
+
+    string tipoCarne = "Res";
+    string acompanamiento = "Papas";
+
+    bool contieneAzucar;
+    string porcion = "Individual";
+
+    string textoBusqueda = "";
+
+    protected override void OnInitialized()
+    {
+        productos = Servicio.Productos;
+    }
+
+    void AgregarProducto()
+    {
+        if (string.IsNullOrWhiteSpace(codigo) ||
+           string.IsNullOrWhiteSpace(nombre) ||
+           precio <= 0)
+        {
+            return;
+        }
+
+        Producto nuevo;
+
+        if (tipoSeleccionado == "Bebida")
+        {
+            nuevo = new Bebida
+            {
+                Codigo = codigo,
+                Nombre = nombre,
+                PrecioBase = precio,
+                Vol= volumen,
+                Tipo = tipoBebida
+            };
+        }
+        else if (tipoSeleccionado == "PlatoFuerte")
+        {
+            nuevo = new Platillo
+            {
+                Codigo = codigo,
+                Nombre = nombre,
+                PrecioBase = precio,
+                TipoCarne = tipoCarne,
+                Guarnicion = acompanamiento
+            };
+        }
+        else
+        {
+            nuevo = new Postre
+            {
+                Codigo = codigo,
+                Nombre = nombre,
+                PrecioBase = precio,
+                Azucar = contieneAzucar,
+                Porcion = porcion
+            };
+        }
+
+        productos.Add(nuevo);
+
+        Servicio.Guardar();
+
+        codigo = "";
+        nombre = "";
+        precio = 0;
+    }
+
+    List<Producto> ProductosFiltrados()
+    {
+        if (string.IsNullOrWhiteSpace(textoBusqueda))
+            return productos;
+
+        return productos
+            .Where(x =>
+                x.Nombre.Contains(textoBusqueda,
+                StringComparison.OrdinalIgnoreCase) ||
+                x.Codigo.Contains(textoBusqueda,
+                StringComparison.OrdinalIgnoreCase))
+            .ToList();
+    }
+}
