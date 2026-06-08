@@ -1,11 +1,12 @@
 using Restaurante.Components;
+using Restaurante.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
-
+builder.Services.AddSingleton<RestauranteService>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
