@@ -22,5 +22,17 @@
     "Guarnicion": "Arroz",
     "Azucar": false,
     "Porcion": "Individual"
+  },
+  {
+    "Codigo": "56565656",
+    "Nombre": "Pie de Queso",
+    "PrecioBase": 50,
+    "TipoProducto": "Postre",
+    "Vol": 0,
+    "TipoBebida": "Refresco",
+    "TipoCarne": "Res",
+    "Guarnicion": "Papas",
+    "Azucar": true,
+    "Porcion": "Individual"
   }
 ]
